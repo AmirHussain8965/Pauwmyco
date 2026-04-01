@@ -649,11 +649,20 @@
     <script src="assets/js/script.js"></script>
 
     <script>
+        const isMobile = window.innerWidth < 768;
+      
         AOS.init({
-            duration: 1000,
-            once: true
+          duration: 1000,
+          once: true
         });
-    </script>
+      
+        if (isMobile) {
+          document.querySelectorAll('[data-aos="fade-left"], [data-aos="fade-right"]')
+            .forEach(el => {
+              el.setAttribute('data-aos', 'fade-up');
+            });
+        }
+      </script>
 
 </body>
 </html>
